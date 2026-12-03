@@ -10,12 +10,15 @@
 -- Bermartabat, pembelajaran, bertakwa, akhlakul karimah).
 --
 -- PENTING — SEBELUM MENJALANKAN:
---   1. Ganti <PROJECT_REF> di seluruh file ini dengan ref proyek Supabase
---      "website-smp-pgri-as-sarqowi" (Dashboard > Settings > General >
---      Reference ID).
+--   1. URL foto di bawah memakai ref prbnetgagviszdxqxlcw = proyek Supabase
+--      "website-pesantren-sirojul-ulum" (dipakai BERSAMA situs pesantren,
+--      keputusan 3 Des 2026 — batas 2 proyek Free berlaku per akun).
+--      Bila situs SMP suatu hari pindah ke proyek Supabase sendiri, ganti
+--      ref itu di seluruh file ini dengan ref proyek baru.
 --   2. Unggah dulu semua file foto ke bucket smp-assets (publik).
---      Daftar file: ../assets-to-upload/README.md (21 file: hero.jpg,
---      kepsek.jpg, logo.png, 9 foto guru, 7 foto galeri, 2 gambar berita).
+--      Daftar file: ../assets-to-upload/README.md (22 file: hero.jpg,
+--      kepsek.jpg, logo.png, jadwal.jpg, 9 foto guru, 7 foto galeri,
+--      2 gambar berita).
 --      JANGAN ubah nama file saat mengunggah — nama di bawah ini harus sama.
 --
 -- IDEMPOTENT: aman dijalankan 2x tanpa duplikasi — memakai
@@ -79,15 +82,15 @@ VALUES ($$Sejarah$$, $$Berdiri sejak tahun 2014 di Desa Sepanjang, Kecamatan Gon
 ON CONFLICT (key) DO NOTHING;
 
 INSERT INTO public.profil (key, value)
-VALUES ($$Foto Kepsek$$, $$https://<PROJECT_REF>.supabase.co/storage/v1/object/public/smp-assets/kepsek.jpg$$)
+VALUES ($$Foto Kepsek$$, $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/kepsek.jpg$$)
 ON CONFLICT (key) DO NOTHING;
 
 INSERT INTO public.profil (key, value)
-VALUES ($$Hero Banner$$, $$https://<PROJECT_REF>.supabase.co/storage/v1/object/public/smp-assets/hero.jpg$$)
+VALUES ($$Hero Banner$$, $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/hero.jpg$$)
 ON CONFLICT (key) DO NOTHING;
 
 INSERT INTO public.profil (key, value)
-VALUES ($$Logo$$, $$https://<PROJECT_REF>.supabase.co/storage/v1/object/public/smp-assets/logo.png$$)
+VALUES ($$Logo$$, $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/logo.png$$)
 ON CONFLICT (key) DO NOTHING;
 
 INSERT INTO public.profil (key, value)
@@ -120,7 +123,7 @@ Film pendek ini mengisahkan perjalanan menembus waktu (time travel), di mana par
 "Bangsa yang besar adalah bangsa yang menghargai jasa para pahlawannya."
 
 Sumber: Instagram @smppgriassarqowi, 16 November 2026.$$,
-  $$https://<PROJECT_REF>.supabase.co/storage/v1/object/public/smp-assets/berita-nobar-hari-pahlawan.jpg$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/berita-nobar-hari-pahlawan.jpg$$,
   $$Publish$$
 )
 ON CONFLICT DO NOTHING;
@@ -137,7 +140,7 @@ Perjalanan setiap santri tidak lepas dari kesabaran para guru dan doa mereka yan
 Sebagaimana sabda Rasulullah SAW, 'Barangsiapa yang menempuh jalan untuk mencari ilmu, maka Allah akan memudahkan baginya jalan menuju surga.' (HR. Muslim)
 
 Terima kasih atas segala ilmu, bimbingan, dan doa yang tidak pernah berhenti. Semoga Allah SWT senantiasa merahmati para guru kami.$$,
-  $$https://<PROJECT_REF>.supabase.co/storage/v1/object/public/smp-assets/berita-hari-guru-2026.jpg$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/berita-hari-guru-2026.jpg$$,
   $$Publish$$
 )
 ON CONFLICT DO NOTHING;
@@ -152,7 +155,7 @@ INSERT INTO public.guru (nama, jabatan, foto_url, urutan)
 VALUES (
   $$Jainul Arifin, S.Pd.$$,
   $$Kepala Sekolah$$,
-  $$https://<PROJECT_REF>.supabase.co/storage/v1/object/public/smp-assets/guru-jainul-arifin.jpg$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/guru-jainul-arifin.jpg$$,
   1
 )
 ON CONFLICT DO NOTHING;
@@ -161,7 +164,7 @@ INSERT INTO public.guru (nama, jabatan, foto_url, urutan)
 VALUES (
   $$Dina Maria Munika, S.Si$$,
   $$Matematika$$,
-  $$https://<PROJECT_REF>.supabase.co/storage/v1/object/public/smp-assets/guru-dina-maria-munika.jpg$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/guru-dina-maria-munika.jpg$$,
   2
 )
 ON CONFLICT DO NOTHING;
@@ -170,7 +173,7 @@ INSERT INTO public.guru (nama, jabatan, foto_url, urutan)
 VALUES (
   $$Rosita, S.Pd$$,
   $$IPS$$,
-  $$https://<PROJECT_REF>.supabase.co/storage/v1/object/public/smp-assets/guru-rosita.jpg$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/guru-rosita.jpg$$,
   3
 )
 ON CONFLICT DO NOTHING;
@@ -179,7 +182,7 @@ INSERT INTO public.guru (nama, jabatan, foto_url, urutan)
 VALUES (
   $$Muhammad Hilal, M.Phil$$,
   $$Bahasa Inggris$$,
-  $$https://<PROJECT_REF>.supabase.co/storage/v1/object/public/smp-assets/guru-muhammad-hilal.jpg$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/guru-muhammad-hilal.jpg$$,
   4
 )
 ON CONFLICT DO NOTHING;
@@ -188,7 +191,7 @@ INSERT INTO public.guru (nama, jabatan, foto_url, urutan)
 VALUES (
   $$Nur Hasanah, S.Pd.I$$,
   $$PAI$$,
-  $$https://<PROJECT_REF>.supabase.co/storage/v1/object/public/smp-assets/guru-nur-hasanah.jpg$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/guru-nur-hasanah.jpg$$,
   5
 )
 ON CONFLICT DO NOTHING;
@@ -197,7 +200,7 @@ INSERT INTO public.guru (nama, jabatan, foto_url, urutan)
 VALUES (
   $$Muhammad Al Barizi Syarifuddin, S.H$$,
   $$Bahasa Jawa$$,
-  $$https://<PROJECT_REF>.supabase.co/storage/v1/object/public/smp-assets/guru-muhammad-al-barizi-syarifuddin.png$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/guru-muhammad-al-barizi-syarifuddin.png$$,
   6
 )
 ON CONFLICT DO NOTHING;
@@ -206,7 +209,7 @@ INSERT INTO public.guru (nama, jabatan, foto_url, urutan)
 VALUES (
   $$Eka Putri Vania, S.Pd$$,
   $$Bahasa Indonesia$$,
-  $$https://<PROJECT_REF>.supabase.co/storage/v1/object/public/smp-assets/guru-eka-putri-vania.png$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/guru-eka-putri-vania.png$$,
   7
 )
 ON CONFLICT DO NOTHING;
@@ -224,7 +227,7 @@ INSERT INTO public.guru (nama, jabatan, foto_url, urutan)
 VALUES (
   $$Muhammad Syahrul Faizin, S.Kom$$,
   $$IPA$$,
-  $$https://<PROJECT_REF>.supabase.co/storage/v1/object/public/smp-assets/guru-muhammad-syahrul-faizin.jpg$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/guru-muhammad-syahrul-faizin.jpg$$,
   9
 )
 ON CONFLICT DO NOTHING;
@@ -242,7 +245,7 @@ INSERT INTO public.guru (nama, jabatan, foto_url, urutan)
 VALUES (
   $$Abdul Wahid Purnama$$,
   $$PJOK$$,
-  $$https://<PROJECT_REF>.supabase.co/storage/v1/object/public/smp-assets/guru-abdul-wahid-purnama.jpg$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/guru-abdul-wahid-purnama.jpg$$,
   11
 )
 ON CONFLICT DO NOTHING;
@@ -273,7 +276,7 @@ INSERT INTO public.galeri (judul, kategori, foto_url, urutan)
 VALUES (
   $$Pembelajaran Interaktif di Kelas$$,
   $$Pembelajaran$$,
-  $$https://<PROJECT_REF>.supabase.co/storage/v1/object/public/smp-assets/galeri-pembelajaran.jpg$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/galeri-pembelajaran.jpg$$,
   1
 )
 ON CONFLICT DO NOTHING;
@@ -282,7 +285,7 @@ INSERT INTO public.galeri (judul, kategori, foto_url, urutan)
 VALUES (
   $$Upacara Hari Santri$$,
   $$Kegiatan$$,
-  $$https://<PROJECT_REF>.supabase.co/storage/v1/object/public/smp-assets/galeri-upacara-hari-santri.jpg$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/galeri-upacara-hari-santri.jpg$$,
   2
 )
 ON CONFLICT DO NOTHING;
@@ -291,7 +294,7 @@ INSERT INTO public.galeri (judul, kategori, foto_url, urutan)
 VALUES (
   $$Wisuda dan Pelepasan Siswa$$,
   $$Kegiatan$$,
-  $$https://<PROJECT_REF>.supabase.co/storage/v1/object/public/smp-assets/galeri-wisuda.jpg$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/galeri-wisuda.jpg$$,
   3
 )
 ON CONFLICT DO NOTHING;
@@ -300,7 +303,7 @@ INSERT INTO public.galeri (judul, kategori, foto_url, urutan)
 VALUES (
   $$Lomba Agustusan$$,
   $$Lomba$$,
-  $$https://<PROJECT_REF>.supabase.co/storage/v1/object/public/smp-assets/galeri-lomba-agustusan.jpg$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/galeri-lomba-agustusan.jpg$$,
   4
 )
 ON CONFLICT DO NOTHING;
@@ -309,7 +312,7 @@ INSERT INTO public.galeri (judul, kategori, foto_url, urutan)
 VALUES (
   $$Lomba Makan Kerupuk Agustusan$$,
   $$Lomba$$,
-  $$https://<PROJECT_REF>.supabase.co/storage/v1/object/public/smp-assets/galeri-lomba-kerupuk.jpg$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/galeri-lomba-kerupuk.jpg$$,
   5
 )
 ON CONFLICT DO NOTHING;
@@ -318,7 +321,7 @@ INSERT INTO public.galeri (judul, kategori, foto_url, urutan)
 VALUES (
   $$Workshop Review KOSP — MKK Korwil Gondanglegi$$,
   $$Workshop$$,
-  $$https://<PROJECT_REF>.supabase.co/storage/v1/object/public/smp-assets/galeri-workshop-kosp.jpg$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/galeri-workshop-kosp.jpg$$,
   6
 )
 ON CONFLICT DO NOTHING;
@@ -327,7 +330,7 @@ INSERT INTO public.galeri (judul, kategori, foto_url, urutan)
 VALUES (
   $$Papan Nama Sekolah$$,
   $$Sekolah$$,
-  $$https://<PROJECT_REF>.supabase.co/storage/v1/object/public/smp-assets/galeri-papan-nama.jpg$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/galeri-papan-nama.jpg$$,
   7
 )
 ON CONFLICT DO NOTHING;

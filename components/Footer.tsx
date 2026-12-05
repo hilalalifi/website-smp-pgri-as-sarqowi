@@ -30,6 +30,14 @@ export function Footer({ onOpenPpdb }: { onOpenPpdb: () => void }) {
           >
             {SITE.email}
           </a>
+          <a
+            href={SITE.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 block text-sm text-white hover:underline"
+          >
+            WhatsApp: {SITE.whatsapp}
+          </a>
           <p className="mt-3 text-sm">
             <a
               href={SITE.social.instagram}

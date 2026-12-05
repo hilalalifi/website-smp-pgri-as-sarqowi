@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useSiteData } from '@/lib/useSiteData';
 import { EKSKUL, FASILITAS_CONTOH } from '@/lib/fallback';
-import { GURU_NOTE } from '@/lib/site';
+import { GURU_NOTE, SITE } from '@/lib/site';
 import { initials } from '@/lib/utils';
 
 type AkademikTab = 'kurikulum' | 'tenaga-pendidik' | 'sarana-prasarana' | 'ekstrakurikuler';
@@ -196,9 +196,17 @@ export default function AkademikPage() {
 
               <p className="mt-8 max-w-3xl leading-relaxed text-slate-700">
                 Ingin mengetahui lebih lanjut mengenai jadwal kegiatan akademik atau pendaftaran
-                peserta didik baru? Hubungi kami melalui nomor WhatsApp yang tercantum dalam web
-                atau kunjungi langsung sekolah/pesantren kami di Desa Sepanjang, Kec. Gondanglegi,
-                Kab. Malang.
+                peserta didik baru? Hubungi kami melalui{' '}
+                <a
+                  href={SITE.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-brand hover:underline"
+                >
+                  nomor WhatsApp
+                </a>{' '}
+                yang tercantum dalam web atau kunjungi langsung sekolah/pesantren kami di Desa
+                Sepanjang, Kec. Gondanglegi, Kab. Malang.
               </p>
             </>
           )}

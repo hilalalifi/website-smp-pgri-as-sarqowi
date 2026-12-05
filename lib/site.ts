@@ -17,6 +17,9 @@ export const SITE = {
   addressShort: 'Jl. Pidek Sonokembang, Gondanglegi, Kab. Malang',
   kepalaSekolah: 'Jainul Arifin, S.Pd.',
   email: 'smppgriassarqowi@gmail.com',
+  // Nomor WhatsApp pesantren — dicantumkan di situs SMP atas keputusan Muhammad 5 Des 2026.
+  whatsapp: '0823-3535-6582',
+  whatsappUrl: 'https://wa.me/6282335356582',
   jamLayanan: 'Senin–Jumat 07.00–15.00, Sabtu 08.00–12.00',
   mapsUrl: 'https://maps.app.goo.gl/ptZVmnf5JmqXrCyy9',
   // Embed Google Maps (tanpa API key) — sama seperti situs Apps Script v8.

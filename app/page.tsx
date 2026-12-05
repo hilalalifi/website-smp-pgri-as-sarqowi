@@ -115,12 +115,10 @@ export default function HomePage() {
                 Sirojul Ulum As-Sarqowi, dengan pembelajaran aktif dan kolaboratif.
               </p>
               <a
-                href={SITE.jadwalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/akademik/"
                 className="mt-4 inline-block text-sm font-bold text-brand hover:underline"
               >
-                Lihat jadwal pelajaran &rarr;
+                Lihat Kurikulum kami &rarr;
               </a>
             </article>
             <article className="fade-in rounded-2xl border border-slate-100 bg-white p-6 shadow-lg">

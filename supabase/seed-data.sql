@@ -107,7 +107,7 @@ ON CONFLICT (key) DO NOTHING;
 
 
 -- --------------------------------------------------------------------------
--- 2. BERITA — 2 berita asli, status Publish, isi artikel lengkap.
+-- 2. BERITA — 3 berita asli, status Publish, isi artikel lengkap.
 -- --------------------------------------------------------------------------
 INSERT INTO public.berita (tanggal, judul, kategori, isi, gambar_url, status)
 VALUES (
@@ -141,6 +141,29 @@ Sebagaimana sabda Rasulullah SAW, 'Barangsiapa yang menempuh jalan untuk mencari
 
 Terima kasih atas segala ilmu, bimbingan, dan doa yang tidak pernah berhenti. Semoga Allah SWT senantiasa merahmati para guru kami.$$,
   $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/berita-hari-guru-2026.jpg$$,
+  $$Publish$$
+)
+ON CONFLICT DO NOTHING;
+
+INSERT INTO public.berita (tanggal, judul, kategori, isi, gambar_url, status)
+VALUES (
+  DATE $$2026-12-05$$,
+  $$Selamat Menjalani Sumatif Akhir Semester (SAS) Ganjil Tahun Ajaran 2026/2027$$,
+  $$Pengumuman$$,
+  $$Gondanglegi, Malang – Keluarga besar SMP PGRI As Sarqowi mengucapkan selamat menempuh Sumatif Akhir Semester (SAS) Ganjil Tahun Ajaran 2026/2027 kepada seluruh peserta didik.
+
+Berdasarkan jadwal resmi yang telah ditetapkan oleh panitia sekolah, pelaksanaan SAS Ganjil akan berlangsung mulai hari Senin, 07 Desember hingga Sabtu, 12 Desember 2026. Adapun bagi peserta didik yang memerlukan perbaikan nilai, ujian remidi akan dilaksanakan pada tanggal 14 – 19 Desember 2026 sesuai dengan jadwal masing-masing kelas.
+
+Guna membentuk karakter yang religius dan memberikan ketenangan batin sebelum mengerjakan soal, seluruh peserta didik diharapkan hadir tepat waktu. Sesuai dengan agenda rutin sekolah, kegiatan setiap harinya akan diawali dengan Sholat Dhuha dan berdoa bersama pada pukul 07.30 – 07.50 WIB sebelum ujian sesi pertama dimulai.
+
+Momentum evaluasi akhir semester ini bukan sekadar untuk mengukur capaian akademik selama satu semester ke belakang, melainkan juga sebagai sarana melatih kedisiplinan, tanggung jawab, serta integritas.
+
+Kepada seluruh siswa-siswi SMP PGRI Assarqowi:
+
+"Persiapkan diri dengan sebaik-baiknya, jaga kesehatan, junjung tinggi kejujuran dalam setiap pengerjaan soal, dan tetaplah percaya diri. Semoga Allah SWT senantiasa memberikan kemudahan, kelancaran, serta hasil prestasi yang terbaik bagi kalian semua."
+
+Selamat berjuang dan sukses selalu!$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/berita-sas-ganjil-2026-2027.jpg$$,
   $$Publish$$
 )
 ON CONFLICT DO NOTHING;

@@ -1,53 +1,176 @@
-import { MenuButtons, SubPageHeader } from '@/components/SubPage';
+'use client';
 
-const ITEMS = [
-  {
-    href: '/profil/sambutan/',
-    icon: '💬',
-    title: 'Sambutan',
-    desc: 'Sambutan Kepala Sekolah SMP PGRI AS SARQOWI, Jainul Arifin, S.Pd.',
-  },
-  {
-    href: '/profil/sejarah/',
-    icon: '📜',
-    title: 'Sejarah',
-    desc: 'Berdirinya sekolah sejak 2014 di Desa Sepanjang, Gondanglegi, Kab. Malang.',
-  },
-  {
-    href: '/profil/visi-misi/',
-    icon: '🎯',
-    title: 'Visi-Misi',
-    desc: 'Visi sekolah, delapan indikator, dan lima misi.',
-  },
-  {
-    href: '/profil/tujuan/',
-    icon: '⭐',
-    title: 'Tujuan',
-    desc: 'Lima kelompok tujuan pendidikan sekolah.',
-  },
-  {
-    href: '/profil/legalitas/',
-    icon: '📄',
-    title: 'Legalitas',
-    desc: 'NPSN, SK Operasional, status, dan naungan sekolah.',
-  },
+import { useState } from 'react';
+import { useSiteData } from '@/lib/useSiteData';
+import { SITE } from '@/lib/site';
+
+type ProfilTab = 'sambutan' | 'sejarah' | 'visi-misi' | 'tujuan' | 'legalitas';
+
+const TABS: { id: ProfilTab; label: string }[] = [
+  { id: 'sambutan', label: 'Sambutan' },
+  { id: 'sejarah', label: 'Sejarah' },
+  { id: 'visi-misi', label: 'Visi-Misi' },
+  { id: 'tujuan', label: 'Tujuan' },
+  { id: 'legalitas', label: 'Legalitas' },
 ];
 
+/**
+ * Halaman Profil — bertab seperti halaman Unit Kegiatan di situs yayasan:
+ * tombol-tombol pil di atas, isi tab aktif tampil di kartu putih di bawah.
+ */
 export default function ProfilPage() {
+  const [activeTab, setActiveTab] = useState<ProfilTab>('sambutan');
+  const { profil } = useSiteData();
+
+  const visi = profil['Visi'] ?? '';
+  const misi = profil['Misi'] ?? '';
+  const tujuan = profil['Tujuan'] ?? '';
+  const sambutan = profil['Sambutan'] ?? '';
+  const sejarah = profil['Sejarah'] ?? '';
+  const fotoKepsek = profil['Foto Kepsek'] || '/images/kepsek.jpg';
+
   return (
-    <>
-      <SubPageHeader
-        kicker="PROFIL SEKOLAH"
-        title="Profil SMP PGRI AS SARQOWI"
-        desc="Kenali sekolah kami lebih dekat — sambutan kepala sekolah, sejarah, visi-misi, tujuan, dan legalitas."
-        backHref="/"
-        backLabel="Beranda"
-      />
-      <section className="bg-canvas">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:py-16">
-          <MenuButtons items={ITEMS} />
+    <div className="bg-canvas">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:py-14">
+        <h1 className="text-3xl font-extrabold text-navy sm:text-4xl">Profil Sekolah</h1>
+        <p className="mt-2 max-w-3xl text-slate-600">
+          Kenali SMP PGRI AS SARQOWI lebih dekat — pilih tab untuk melihat sambutan kepala sekolah,
+          sejarah, visi-misi, tujuan, dan legalitas sekolah.
+        </p>
+
+        {/* Tab profil */}
+        <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Profil sekolah">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === t.id}
+              onClick={() => setActiveTab(t.id)}
+              className={`rounded-full border-2 px-4 py-2 text-sm font-bold transition ${
+                activeTab === t.id
+                  ? 'border-brand bg-brand text-white'
+                  : 'border-brand bg-white text-brand hover:bg-brand/10'
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
         </div>
-      </section>
-    </>
+
+        {/* Isi tab aktif */}
+        <section className="mt-6 rounded-2xl bg-white p-6 shadow sm:p-8">
+          {activeTab === 'sambutan' && (
+            <>
+              <h2 className="text-2xl font-extrabold text-navy">Sambutan Kepala Sekolah</h2>
+              <div className="mt-5 grid gap-8 lg:grid-cols-3">
+                <div>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={fotoKepsek}
+                    alt={`Kepala Sekolah SMP PGRI AS SARQOWI, ${SITE.kepalaSekolah}`}
+                    className="aspect-[4/5] w-full rounded-3xl object-cover object-top shadow-xl"
+                    loading="lazy"
+                  />
+                  <p className="mt-4 font-bold text-navy">{SITE.kepalaSekolah}</p>
+                  <p className="text-sm text-slate-600">Kepala Sekolah SMP PGRI AS SARQOWI</p>
+                </div>
+                <p className="whitespace-pre-line leading-relaxed text-slate-700 lg:col-span-2">
+                  {sambutan}
+                </p>
+              </div>
+            </>
+          )}
+
+          {activeTab === 'sejarah' && (
+            <>
+              <h2 className="text-2xl font-extrabold text-navy">Sejarah Sekolah</h2>
+              <p className="mt-3 max-w-3xl whitespace-pre-line leading-relaxed text-slate-700">
+                {sejarah}
+              </p>
+              <div className="mt-6 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
+                <div className="rounded-xl bg-canvas p-4">
+                  <p className="font-bold text-navy">NPSN</p>
+                  <p className="mt-1 text-slate-600">{SITE.npsn}</p>
+                </div>
+                <div className="rounded-xl bg-canvas p-4">
+                  <p className="font-bold text-navy">Berdiri / Operasional</p>
+                  <p className="mt-1 text-slate-600">{SITE.tanggalOperasional}</p>
+                </div>
+                <div className="rounded-xl bg-canvas p-4">
+                  <p className="font-bold text-navy">Status</p>
+                  <p className="mt-1 text-slate-600">
+                    {SITE.status} &middot; {SITE.naungan}
+                  </p>
+                </div>
+                <div className="rounded-xl bg-canvas p-4">
+                  <p className="font-bold text-navy">Lokasi</p>
+                  <p className="mt-1 text-slate-600">Desa Sepanjang, Gondanglegi, Kab. Malang</p>
+                </div>
+              </div>
+            </>
+          )}
+
+          {activeTab === 'visi-misi' && (
+            <>
+              <h2 className="text-2xl font-extrabold text-navy">Visi &amp; Misi</h2>
+              <h3 className="mt-5 text-lg font-bold text-navy">Visi</h3>
+              <div className="mt-2 whitespace-pre-line rounded-2xl bg-canvas p-6 leading-relaxed text-slate-700">
+                {visi}
+              </div>
+              <h3 className="mt-6 text-lg font-bold text-navy">Misi</h3>
+              <div className="mt-2 whitespace-pre-line rounded-2xl bg-canvas p-6 leading-relaxed text-slate-700">
+                {misi}
+              </div>
+            </>
+          )}
+
+          {activeTab === 'tujuan' && (
+            <>
+              <h2 className="text-2xl font-extrabold text-navy">Tujuan Sekolah</h2>
+              <div className="mt-3 whitespace-pre-line rounded-2xl bg-canvas p-6 leading-relaxed text-slate-700 sm:p-8">
+                {tujuan}
+              </div>
+            </>
+          )}
+
+          {activeTab === 'legalitas' && (
+            <>
+              <h2 className="text-2xl font-extrabold text-navy">Legalitas Sekolah</h2>
+              <dl className="mt-4 max-w-2xl space-y-4 text-sm leading-relaxed text-slate-700 sm:text-base">
+                <div className="flex flex-col gap-1 border-b border-slate-200 pb-4 sm:flex-row sm:justify-between">
+                  <dt className="font-bold text-navy">NPSN</dt>
+                  <dd>{SITE.npsn}</dd>
+                </div>
+                <div className="flex flex-col gap-1 border-b border-slate-200 pb-4 sm:flex-row sm:justify-between">
+                  <dt className="font-bold text-navy">Status</dt>
+                  <dd>{SITE.status}</dd>
+                </div>
+                <div className="flex flex-col gap-1 border-b border-slate-200 pb-4 sm:flex-row sm:justify-between">
+                  <dt className="font-bold text-navy">Tanggal Operasional</dt>
+                  <dd>{SITE.tanggalOperasional}</dd>
+                </div>
+                <div className="flex flex-col gap-1 border-b border-slate-200 pb-4 sm:flex-row sm:justify-between">
+                  <dt className="font-bold text-navy">No. SK Operasional</dt>
+                  <dd>{SITE.skOperasional}</dd>
+                </div>
+                <div className="flex flex-col gap-1 border-b border-slate-200 pb-4 sm:flex-row sm:justify-between">
+                  <dt className="font-bold text-navy">Naungan</dt>
+                  <dd>{SITE.naungan}</dd>
+                </div>
+                <div className="flex flex-col gap-1 border-b border-slate-200 pb-4 sm:flex-row sm:justify-between">
+                  <dt className="font-bold text-navy">Kepala Sekolah</dt>
+                  <dd>{SITE.kepalaSekolah}</dd>
+                </div>
+                <div className="flex flex-col gap-1 sm:flex-row sm:justify-between">
+                  <dt className="font-bold text-navy">Keterpaduan</dt>
+                  <dd>Terintegrasi dengan Pondok Pesantren Sirojul Ulum As-Sarqowi</dd>
+                </div>
+              </dl>
+            </>
+          )}
+        </section>
+      </div>
+    </div>
   );
 }

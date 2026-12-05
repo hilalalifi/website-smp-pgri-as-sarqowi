@@ -4,29 +4,17 @@ import { useEffect, useState } from 'react';
 import { BeritaModal } from '@/components/BeritaModal';
 import { PpdbModal } from '@/components/PpdbModal';
 import { Lightbox } from '@/components/Lightbox';
-import { fetchBerita, fetchGaleri, fetchGuru, fetchProfil, isSupabaseConfigured } from '@/lib/supabase';
-import { EKSKUL, FALLBACK_BERITA, FALLBACK_GALERI, FALLBACK_GURU, FALLBACK_PROFIL, FASILITAS_CONTOH } from '@/lib/fallback';
-import { GURU_NOTE, SITE } from '@/lib/site';
-import { formatTanggal, initials } from '@/lib/utils';
-import type { Berita, Galeri, Guru, Profil } from '@/lib/types';
-
-type TabId = 'guru' | 'fasilitas' | 'ekskul';
-
-/** Sambutan singkat di section Profil — sama seperti situs v8 (berhenti di akhir kalimat kedua). */
-function sambutanSingkat(sambutan: string): string {
-  const marker = 'As-Sarqowi.';
-  const idx = sambutan.indexOf(marker);
-  if (idx === -1) return sambutan;
-  return sambutan.slice(0, idx + marker.length);
-}
+import { fetchBerita, fetchGaleri, fetchProfil, isSupabaseConfigured } from '@/lib/supabase';
+import { FALLBACK_BERITA, FALLBACK_GALERI, FALLBACK_PROFIL } from '@/lib/fallback';
+import { SITE } from '@/lib/site';
+import { formatTanggal } from '@/lib/utils';
+import type { Berita, Galeri, Profil } from '@/lib/types';
 
 export default function HomePage() {
   const [profil, setProfil] = useState<Profil>(FALLBACK_PROFIL);
   const [berita, setBerita] = useState<Berita[]>(FALLBACK_BERITA);
-  const [guru, setGuru] = useState<Guru[]>(FALLBACK_GURU);
   const [galeri, setGaleri] = useState<Galeri[]>(FALLBACK_GALERI);
 
-  const [tab, setTab] = useState<TabId>('guru');
   const [galeriFilter, setGaleriFilter] = useState('Semua');
 
   const [ppdbOpen, setPpdbOpen] = useState(false);
@@ -38,11 +26,10 @@ export default function HomePage() {
   // pola yang sama dengan loadData() di situs Apps Script v8.
   useEffect(() => {
     if (!isSupabaseConfigured) return;
-    Promise.all([fetchProfil(), fetchBerita(), fetchGuru(), fetchGaleri()]).then(
-      ([p, b, g, ga]) => {
+    Promise.all([fetchProfil(), fetchBerita(), fetchGaleri()]).then(
+      ([p, b, ga]) => {
         if (Object.keys(p).length) setProfil((prev) => ({ ...prev, ...p }));
         setBerita(b); // Berita TIDAK memakai fallback: kosong berarti empty state.
-        if (g.length) setGuru(g);
         if (ga.length) setGaleri(ga);
       },
     );
@@ -57,25 +44,9 @@ export default function HomePage() {
   const visi = profil['Visi'] ?? '';
   const heroTitle = visi.split('\n')[0] || SITE.tagline;
   const heroBanner = profil['Hero Banner'] || '/images/hero.jpg';
-  const fotoKepsek = profil['Foto Kepsek'] || '/images/kepsek.jpg';
-  const sambutan = profil['Sambutan'] ?? '';
 
   const galeriKategori = ['Semua', ...Array.from(new Set(galeri.map((g) => g.kategori || 'Kegiatan')))];
   const galeriTampil = galeri.filter((g) => galeriFilter === 'Semua' || (g.kategori || 'Kegiatan') === galeriFilter);
-
-  const tabBtn = (id: TabId, label: string) => (
-    <button
-      key={id}
-      onClick={() => setTab(id)}
-      role="tab"
-      aria-selected={tab === id}
-      className={`rounded-full border px-5 py-2.5 text-sm font-bold transition ${
-        tab === id ? 'border-brand bg-brand text-white' : 'border-slate-300 bg-white text-slate-700'
-      }`}
-    >
-      {label}
-    </button>
-  );
 
   return (
     <>
@@ -166,44 +137,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ======================= SAMBUTAN & PROFIL SINGKAT ======================= */}
-        <section id="profil" className="bg-white">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:py-20 lg:grid-cols-2">
-            <div className="relative">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={fotoKepsek}
-                alt={`Kepala Sekolah SMP PGRI AS SARQOWI, ${SITE.kepalaSekolah}`}
-                className="aspect-[4/5] max-h-[560px] w-full rounded-3xl object-cover object-top shadow-xl"
-                loading="lazy"
-              />
-              <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-navy/90 px-5 py-4 text-white backdrop-blur sm:right-auto">
-                <p className="font-bold">{SITE.kepalaSekolah}</p>
-                <p className="text-sm text-slate-300">Kepala Sekolah SMP PGRI AS SARQOWI</p>
-              </div>
-            </div>
-            <div>
-              <span className="text-sm font-bold tracking-widest text-brand">SAMBUTAN KEPALA SEKOLAH</span>
-              <h2 className="mt-2 text-2xl font-extrabold leading-snug text-navy sm:text-3xl">
-                Selamat Datang di Rumah Kedua bagi Putra-Putri Kita
-              </h2>
-              <p className="mt-4 leading-relaxed text-slate-600">{sambutanSingkat(sambutan)}</p>
-              <div className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
-                <div className="rounded-xl bg-canvas p-4"><p className="font-bold text-navy">NPSN</p><p className="mt-1 text-slate-600">{SITE.npsn}</p></div>
-                <div className="rounded-xl bg-canvas p-4"><p className="font-bold text-navy">Berdiri / Operasional</p><p className="mt-1 text-slate-600">{SITE.tanggalOperasional}</p></div>
-                <div className="rounded-xl bg-canvas p-4"><p className="font-bold text-navy">Status</p><p className="mt-1 text-slate-600">{SITE.status} &middot; Kemendikbud</p></div>
-                <div className="rounded-xl bg-canvas p-4"><p className="font-bold text-navy">Lokasi</p><p className="mt-1 text-slate-600">Desa Sepanjang, Gondanglegi, Kab. Malang</p></div>
-              </div>
-              <a
-                href="/profil/sambutan/"
-                className="mt-7 inline-block rounded-full bg-brand px-6 py-3 font-bold text-white transition hover:bg-brandDark"
-              >
-                Baca Profil Lengkap
-              </a>
-            </div>
-          </div>
-        </section>
-
         {/* ======================= BERITA, PENGUMUMAN & AGENDA ======================= */}
         <section id="informasi" className="bg-canvas">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
@@ -261,86 +194,6 @@ export default function HomePage() {
                 ))}
               </div>
             )}
-          </div>
-        </section>
-
-        {/* ======================= DIREKTORI GURU & FASILITAS (TABS) ======================= */}
-        <section id="akademik" className="bg-white">
-          <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
-            <span className="text-sm font-bold tracking-widest text-brand">AKADEMIK &amp; KESISWAAN</span>
-            <h2 className="mt-2 text-2xl font-extrabold text-navy sm:text-3xl">
-              Guru, Fasilitas &amp; Ekstrakurikuler
-            </h2>
-            <p className="mt-2 max-w-2xl text-slate-600">
-              Kenali tenaga pendidik kami, sarana belajar yang tersedia, dan kegiatan pengembangan
-              diri siswa di luar kelas.
-            </p>
-
-            <div className="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="Direktori sekolah">
-              {tabBtn('guru', 'Tenaga Pendidik')}
-              {tabBtn('fasilitas', 'Sarana & Prasarana')}
-              {tabBtn('ekskul', 'Ekstrakurikuler')}
-            </div>
-
-            {/* Semua panel tab selalu ada di DOM (seperti situs v8) — hanya
-                disembunyikan dengan class hidden — supaya kontennya ikut
-                ter-render di HTML statis dan langsung tersedia. */}
-            <div className={tab === 'guru' ? 'mt-8' : 'mt-8 hidden'}>
-              <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
-                {guru.map((g) => (
-                  <article key={g.id} className="fade-in rounded-2xl border border-slate-100 bg-canvas p-5 text-center">
-                    {g.foto_url ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={g.foto_url}
-                        alt={`Foto ${g.nama}`}
-                        className="mx-auto h-20 w-20 rounded-full object-cover"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-brand text-xl font-extrabold text-white">
-                        {initials(g.nama)}
-                      </span>
-                    )}
-                    <h3 className="mt-4 font-bold leading-snug text-navy">{g.nama}</h3>
-                    <p className="mt-1 text-sm text-slate-600">{g.jabatan || ''}</p>
-                  </article>
-                ))}
-              </div>
-              <p className="mt-4 text-xs text-slate-500">{GURU_NOTE}</p>
-            </div>
-
-            <div className={tab === 'fasilitas' ? 'mt-8' : 'mt-8 hidden'}>
-              <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-                {FASILITAS_CONTOH.map((f) => (
-                  <article key={f.nama} className="rounded-2xl border border-slate-100 bg-canvas p-6">
-                    <span className="text-2xl" aria-hidden="true">{f.icon}</span>
-                    <h3 className="mt-3 font-bold text-navy">{f.nama}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-600">{f.desc}</p>
-                  </article>
-                ))}
-              </div>
-              <p className="mt-4 text-xs text-slate-500">
-                Daftar fasilitas di atas adalah contoh awal — sesuaikan dengan kondisi sarana dan
-                prasarana sekolah yang sebenarnya.
-              </p>
-            </div>
-
-            <div className={tab === 'ekskul' ? 'mt-8' : 'mt-8 hidden'}>
-              <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-                {EKSKUL.map((f) => (
-                  <article key={f.nama} className="rounded-2xl border border-slate-100 bg-canvas p-6">
-                    <span className="text-2xl" aria-hidden="true">{f.icon}</span>
-                    <h3 className="mt-3 font-bold text-navy">{f.nama}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-600">{f.desc}</p>
-                  </article>
-                ))}
-              </div>
-              <p className="mt-4 text-xs text-slate-500">
-                Daftar ekstrakurikuler di atas sesuai dokumen “Daftar Guru SMP PGRI AS SARQOWI”
-                dan jadwal pelajaran Semester Ganjil TA 2026/2027.
-              </p>
-            </div>
           </div>
         </section>
 

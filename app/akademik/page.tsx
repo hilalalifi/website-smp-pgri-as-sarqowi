@@ -15,10 +15,6 @@ const TABS: { id: AkademikTab; label: string }[] = [
   { id: 'ekstrakurikuler', label: 'Ekstrakurikuler' },
 ];
 
-/** Dokumen Kurikulum SMP (DOCX) di bucket smp-assets — tautan unduh di tab Kurikulum. */
-const KURIKULUM_DOC_URL =
-  'https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/kurikulum-smp-2026-2027.docx';
-
 /** Isi dokumen Kurikulum_SMP.docx — Kurikulum Merdeka (Fase D) TA 2026/2027. */
 const KURIKULUM_ALASAN: { judul: string; isi: string }[] = [
   {
@@ -210,14 +206,6 @@ export default function AkademikPage() {
                 atau kunjungi langsung kampus kami di Sonokembang RT 01 RW 04, Desa Sepanjang,
                 Kec. Gondanglegi, Kab. Malang.
               </p>
-              <a
-                href={KURIKULUM_DOC_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand/90"
-              >
-                Unduh Dokumen Kurikulum (DOCX) &darr;
-              </a>
             </>
           )}
 

@@ -16,7 +16,11 @@ export function BeritaModal({
       <div className="fade-in my-auto w-full max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl">
         {berita?.gambar_url && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={berita.gambar_url} alt="" className="h-56 w-full object-cover sm:h-72" />
+          <img
+            src={berita.gambar_url}
+            alt=""
+            className="mx-auto max-h-[70vh] w-auto max-w-full object-contain"
+          />
         )}
         <div className="p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4">

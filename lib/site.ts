@@ -34,13 +34,12 @@ export const SITE = {
 };
 
 export const NAV_LINKS = [
-  { href: '#beranda', label: 'Beranda' },
-  { href: '#profil', label: 'Profil' },
-  { href: '#akademik', label: 'Akademik' },
-  { href: SITE.jadwalUrl, label: 'Jadwal', external: true },
-  { href: '#kesiswaan', label: 'Kesiswaan' },
-  { href: '#informasi', label: 'Informasi' },
-  { href: '#kontak', label: 'Kontak' },
+  { href: '/', label: 'Beranda' },
+  { href: '/profil/', label: 'Profil' },
+  { href: '/akademik/', label: 'Akademik' },
+  { href: '/#kesiswaan', label: 'Kesiswaan' },
+  { href: '/#informasi', label: 'Informasi' },
+  { href: '/#kontak', label: 'Kontak' },
 ] as const;
 
 export const GURU_NOTE =

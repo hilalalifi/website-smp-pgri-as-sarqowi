@@ -1,10 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { TopBar } from '@/components/TopBar';
-import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/Footer';
-import { ProfilModal } from '@/components/ProfilModal';
 import { BeritaModal } from '@/components/BeritaModal';
 import { PpdbModal } from '@/components/PpdbModal';
 import { Lightbox } from '@/components/Lightbox';
@@ -33,7 +29,6 @@ export default function HomePage() {
   const [tab, setTab] = useState<TabId>('guru');
   const [galeriFilter, setGaleriFilter] = useState('Semua');
 
-  const [profilOpen, setProfilOpen] = useState(false);
   const [ppdbOpen, setPpdbOpen] = useState(false);
   const [beritaAktif, setBeritaAktif] = useState<Berita | null>(null);
   const [lightbox, setLightbox] = useState<Galeri | null>(null);
@@ -62,7 +57,6 @@ export default function HomePage() {
   const visi = profil['Visi'] ?? '';
   const heroTitle = visi.split('\n')[0] || SITE.tagline;
   const heroBanner = profil['Hero Banner'] || '/images/hero.jpg';
-  const logoUrl = profil['Logo'] || '/images/logo.png';
   const fotoKepsek = profil['Foto Kepsek'] || '/images/kepsek.jpg';
   const sambutan = profil['Sambutan'] ?? '';
 
@@ -85,10 +79,7 @@ export default function HomePage() {
 
   return (
     <>
-      <TopBar onOpenPpdb={() => setPpdbOpen(true)} />
-      <Navbar logoUrl={logoUrl} onOpenPpdb={() => setPpdbOpen(true)} />
-
-      <main>
+      {/* Kerangka (TopBar, Navbar, Footer, modal PPDB) kini di SiteShell (app/layout.tsx). */}
         {/* ======================= HERO ======================= */}
         <section
           id="beranda"
@@ -119,7 +110,7 @@ export default function HomePage() {
                 Daftar PPDB Online
               </button>
               <a
-                href="#profil"
+                href="/profil/"
                 className="rounded-full border border-white/40 bg-white/10 px-6 py-3.5 font-semibold text-white transition hover:bg-white/20"
               >
                 Kenali Sekolah Kami
@@ -141,9 +132,9 @@ export default function HomePage() {
                 <br />
                 Operasional sejak {SITE.tanggalOperasional} &middot; Naungan {SITE.naungan}.
               </p>
-              <button onClick={() => setProfilOpen(true)} className="mt-4 text-sm font-bold text-brand hover:underline">
+              <a href="/profil/" className="mt-4 inline-block text-sm font-bold text-brand hover:underline">
                 Lihat profil lengkap &rarr;
-              </button>
+              </a>
             </article>
             <article className="fade-in rounded-2xl border border-slate-100 bg-white p-6 shadow-lg">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold/10 text-xl text-gold" aria-hidden="true">&#128214;</span>
@@ -203,12 +194,12 @@ export default function HomePage() {
                 <div className="rounded-xl bg-canvas p-4"><p className="font-bold text-navy">Status</p><p className="mt-1 text-slate-600">{SITE.status} &middot; Kemendikbud</p></div>
                 <div className="rounded-xl bg-canvas p-4"><p className="font-bold text-navy">Lokasi</p><p className="mt-1 text-slate-600">Desa Sepanjang, Gondanglegi, Kab. Malang</p></div>
               </div>
-              <button
-                onClick={() => setProfilOpen(true)}
-                className="mt-7 rounded-full bg-brand px-6 py-3 font-bold text-white transition hover:bg-brandDark"
+              <a
+                href="/profil/sambutan/"
+                className="mt-7 inline-block rounded-full bg-brand px-6 py-3 font-bold text-white transition hover:bg-brandDark"
               >
                 Baca Profil Lengkap
-              </button>
+              </a>
             </div>
           </div>
         </section>
@@ -495,12 +486,9 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-      </main>
-
-      <Footer onOpenPpdb={() => setPpdbOpen(true)} />
-
       {/* ======================= MODAL ======================= */}
-      <ProfilModal open={profilOpen} onClose={() => setProfilOpen(false)} profil={profil} />
+      {/* Modal PPDB di sini melayani tombol-tombol di beranda; tombol di
+          TopBar/Navbar/Footer memakai salinan modal di SiteShell. */}
       <BeritaModal open={beritaAktif !== null} onClose={() => setBeritaAktif(null)} berita={beritaAktif} />
       <PpdbModal open={ppdbOpen} onClose={() => setPpdbOpen(false)} />
       <Lightbox

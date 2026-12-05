@@ -53,12 +53,12 @@ export function Footer({ onOpenPpdb }: { onOpenPpdb: () => void }) {
         <div>
           <h3 className="font-bold text-white">Tautan Cepat</h3>
           <ul className="mt-4 space-y-2 text-sm">
-            <li><a href="#beranda" className="hover:text-white">Beranda</a></li>
-            <li><a href="#profil" className="hover:text-white">Profil Sekolah</a></li>
-            <li><a href="#akademik" className="hover:text-white">Akademik</a></li>
-            <li><a href="#kesiswaan" className="hover:text-white">Kesiswaan &amp; Galeri</a></li>
-            <li><a href="#informasi" className="hover:text-white">Berita &amp; Pengumuman</a></li>
-            <li><a href="#kontak" className="hover:text-white">Kontak</a></li>
+            <li><a href="/" className="hover:text-white">Beranda</a></li>
+            <li><a href="/profil/" className="hover:text-white">Profil Sekolah</a></li>
+            <li><a href="/akademik/" className="hover:text-white">Akademik</a></li>
+            <li><a href="/#kesiswaan" className="hover:text-white">Kesiswaan &amp; Galeri</a></li>
+            <li><a href="/#informasi" className="hover:text-white">Berita &amp; Pengumuman</a></li>
+            <li><a href="/#kontak" className="hover:text-white">Kontak</a></li>
             <li>
               <button onClick={onOpenPpdb} className="font-bold text-gold hover:underline">
                 Daftar PPDB Online

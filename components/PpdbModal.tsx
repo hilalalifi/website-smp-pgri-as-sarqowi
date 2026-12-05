@@ -87,7 +87,7 @@ export function PpdbModal({ open, onClose }: { open: boolean; onClose: () => voi
 
   return (
     <Modal open={open} onClose={close}>
-      <div className="fade-in my-6 w-full max-w-xl rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
+      <div className="fade-in my-auto w-full max-w-xl rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h3 className="text-xl font-extrabold text-navy sm:text-2xl">Formulir PPDB Online</h3>

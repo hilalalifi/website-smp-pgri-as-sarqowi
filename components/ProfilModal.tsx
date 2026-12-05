@@ -19,7 +19,7 @@ export function ProfilModal({
 
   return (
     <Modal open={open} onClose={onClose}>
-      <div className="fade-in my-6 w-full max-w-2xl rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
+      <div className="fade-in my-auto w-full max-w-2xl rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <h3 className="text-xl font-extrabold text-navy sm:text-2xl">Profil Lengkap Sekolah</h3>
           <ModalCloseButton onClose={onClose} />

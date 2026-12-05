@@ -15,7 +15,7 @@ export function Lightbox({
 }) {
   return (
     <Modal open={open} onClose={onClose}>
-      <div className="fade-in w-full max-w-3xl">
+      <div className="fade-in my-auto w-full max-w-3xl">
         <div className="flex justify-end">
           <button
             onClick={onClose}

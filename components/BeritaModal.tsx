@@ -13,7 +13,7 @@ export function BeritaModal({
 }) {
   return (
     <Modal open={open} onClose={onClose}>
-      <div className="fade-in my-6 w-full max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl">
+      <div className="fade-in my-auto w-full max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl">
         {berita?.gambar_url && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={berita.gambar_url} alt="" className="h-56 w-full object-cover sm:h-72" />

@@ -196,15 +196,9 @@ export default function AkademikPage() {
 
               <p className="mt-8 max-w-3xl leading-relaxed text-slate-700">
                 Ingin mengetahui lebih lanjut mengenai jadwal kegiatan akademik atau pendaftaran
-                peserta didik baru? Hubungi kami melalui email{' '}
-                <a
-                  href="mailto:smppgriassarqowi@gmail.com"
-                  className="font-bold text-brand hover:underline"
-                >
-                  smppgriassarqowi@gmail.com
-                </a>{' '}
-                atau kunjungi langsung kampus kami di Sonokembang RT 01 RW 04, Desa Sepanjang,
-                Kec. Gondanglegi, Kab. Malang.
+                peserta didik baru? Hubungi kami melalui nomor WhatsApp yang tercantum dalam web
+                atau kunjungi langsung sekolah/pesantren kami di Desa Sepanjang, Kec. Gondanglegi,
+                Kab. Malang.
               </p>
             </>
           )}

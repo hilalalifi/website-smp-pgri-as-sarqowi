@@ -3,19 +3,19 @@
 import { useState } from 'react';
 import { NAV_LINKS, SITE } from '@/lib/site';
 
-export function Navbar({ onOpenPpdb }: { onOpenPpdb: () => void }) {
+export function Navbar({ logoUrl, onOpenPpdb }: { logoUrl: string; onOpenPpdb: () => void }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur">
       <div className="mx-auto flex items-center justify-between gap-4 px-4 py-3">
         <a href="#beranda" className="flex min-w-0 items-center gap-3">
-          <span
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-lg font-extrabold text-white"
-            aria-hidden="true"
-          >
-            AS
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={logoUrl}
+            alt="Logo SMP PGRI AS SARQOWI"
+            className="h-11 w-11 shrink-0 rounded-full bg-white object-contain p-0.5 ring-1 ring-slate-200"
+          />
           <span className="min-w-0">
             <span className="block truncate text-base font-extrabold leading-tight text-navy sm:text-lg">
               SMP PGRI AS SARQOWI

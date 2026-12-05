@@ -85,8 +85,8 @@ export default function HomePage() {
 
   return (
     <>
-      <TopBar logoUrl={logoUrl} onOpenPpdb={() => setPpdbOpen(true)} />
-      <Navbar onOpenPpdb={() => setPpdbOpen(true)} />
+      <TopBar onOpenPpdb={() => setPpdbOpen(true)} />
+      <Navbar logoUrl={logoUrl} onOpenPpdb={() => setPpdbOpen(true)} />
 
       <main>
         {/* ======================= HERO ======================= */}

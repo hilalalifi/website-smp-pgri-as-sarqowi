@@ -163,7 +163,7 @@ Kepada seluruh siswa-siswi SMP PGRI Assarqowi:
 "Persiapkan diri dengan sebaik-baiknya, jaga kesehatan, junjung tinggi kejujuran dalam setiap pengerjaan soal, dan tetaplah percaya diri. Semoga Allah SWT senantiasa memberikan kemudahan, kelancaran, serta hasil prestasi yang terbaik bagi kalian semua."
 
 Selamat berjuang dan sukses selalu!$$,
-  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/berita-sas-ganjil-2026-2027.jpg$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/berita-sas-ganjil-2026-2027-v2.jpg$$,
   $$Publish$$
 )
 ON CONFLICT DO NOTHING;

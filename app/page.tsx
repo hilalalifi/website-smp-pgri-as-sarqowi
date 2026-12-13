@@ -158,8 +158,8 @@ export default function HomePage() {
                 <p className="font-bold text-navy">Belum ada berita yang diterbitkan.</p>
                 <p className="mt-1 text-sm">
                   {isSupabaseConfigured
-                    ? 'Panitia dapat menambahkan berita melalui dashboard Supabase (tabel berita, status Publish).'
-                    : 'Hubungkan Supabase terlebih dahulu (isi .env.local) lalu terbitkan berita di tabel berita.'}
+                    ? 'Berita dan kegiatan terbaru sekolah akan tampil di halaman ini.'
+                    : 'Berita dan kegiatan terbaru sekolah akan tampil di halaman ini.'}
                 </p>
               </div>
             ) : (
@@ -223,8 +223,8 @@ export default function HomePage() {
                 <p className="font-bold text-navy">Belum ada foto galeri.</p>
                 <p className="mt-1 text-sm">
                   {isSupabaseConfigured
-                    ? 'Panitia dapat menambahkan foto melalui dashboard Supabase (tabel galeri).'
-                    : 'Hubungkan Supabase terlebih dahulu (isi .env.local) lalu isi tabel galeri.'}
+                    ? 'Foto-foto kegiatan sekolah akan tampil di halaman ini.'
+                    : 'Foto-foto kegiatan sekolah akan tampil di halaman ini.'}
                 </p>
               </div>
             ) : (

@@ -107,7 +107,7 @@ ON CONFLICT (key) DO NOTHING;
 
 
 -- --------------------------------------------------------------------------
--- 2. BERITA — 3 berita asli, status Publish, isi artikel lengkap.
+-- 2. BERITA — 4 berita asli, status Publish, isi artikel lengkap.
 -- --------------------------------------------------------------------------
 INSERT INTO public.berita (tanggal, judul, kategori, isi, gambar_url, status)
 VALUES (
@@ -164,6 +164,23 @@ Kepada seluruh siswa-siswi SMP PGRI Assarqowi:
 
 Selamat berjuang dan sukses selalu!$$,
   $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/berita-sas-ganjil-2026-2027-v2.jpg$$,
+  $$Publish$$
+)
+ON CONFLICT DO NOTHING;
+
+INSERT INTO public.berita (tanggal, judul, kategori, isi, gambar_url, status)
+VALUES (
+  DATE $$2026-12-16$$,
+  $$SAS Ganjil 2026/2027 Sudah Usai$$,
+  $$Kegiatan$$,
+  $$Alhamdulillah, Sumatif Akhir Semester (SAS) Ganjil Tahun Ajaran 2026/2027 di SMP PGRI AS SARQOWI telah selesai dilaksanakan. Rangkaian ujian berlangsung selama enam hari, Senin–Sabtu, 7–12 Desember 2026.
+
+Selama SAS, setiap pagi diawali dengan Sholat Dhuha dan berdoa bersama pukul 07.30–07.50 WIB, kemudian dilanjutkan dengan pengerjaan soal di kelas masing-masing. Para siswa mengikuti ujian dengan tertib dan penuh kesungguhan — fokus, tenang, dan diawali bismillah — sebagaimana tampak dalam dokumentasi foto kegiatan ini.
+
+Terima kasih kepada seluruh siswa, Bapak/Ibu guru, dan orang tua/wali yang telah mendukung kelancaran SAS.
+
+Semoga ikhtiar anak-anak selama satu semester ini berbuah hasil terbaik, dan menjadi bekal untuk melangkah ke semester genap dengan lebih baik. Tetap semangat belajar!$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/berita-dokumentasi-sas-ganjil-2026-2027.jpg$$,
   $$Publish$$
 )
 ON CONFLICT DO NOTHING;

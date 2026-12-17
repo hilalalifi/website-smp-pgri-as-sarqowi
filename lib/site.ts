@@ -9,7 +9,7 @@ export const SITE = {
   domain: 'https://smp.assarqowi.ponpes.id',
   npsn: '69855694',
   status: 'Swasta',
-  naungan: 'Kementerian Pendidikan dan Kebudayaan',
+  naungan: 'Kementerian Pendidikan Dasar dan Menengah',
   tanggalOperasional: '2 September 2014',
   skOperasional: '420/062/421101/2014',
   address:

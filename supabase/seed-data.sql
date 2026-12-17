@@ -78,7 +78,7 @@ VALUES ($$Sambutan$$, $$Assalamu’alaikum warahmatullahi wabarakatuh. Selamat d
 ON CONFLICT (key) DO NOTHING;
 
 INSERT INTO public.profil (key, value)
-VALUES ($$Sejarah$$, $$Berdiri sejak tahun 2014 di Desa Sepanjang, Kecamatan Gondanglegi, SMP PGRI As Sarqowi memadukan kurikulum pendidikan nasional dan nilai-nilai kepesantrenan yang terintegrasi langsung bersama Pondok Pesantren Sirojul Ulum As-Sarqowi. Sekolah mulai beroperasi pada 2 September 2014 berdasarkan SK Operasional 420/062/421101/2014, sebagai sekolah swasta di bawah naungan Kementerian Pendidikan dan Kebudayaan.$$)
+VALUES ($$Sejarah$$, $$Berdiri sejak tahun 2014 di Desa Sepanjang, Kecamatan Gondanglegi, SMP PGRI As Sarqowi memadukan kurikulum pendidikan nasional dan nilai-nilai kepesantrenan yang terintegrasi langsung bersama Pondok Pesantren Sirojul Ulum As-Sarqowi. Sekolah mulai beroperasi pada 2 September 2014 berdasarkan SK Operasional 420/062/421101/2014, sebagai sekolah swasta di bawah naungan Kementerian Pendidikan Dasar dan Menengah.$$)
 ON CONFLICT (key) DO NOTHING;
 
 INSERT INTO public.profil (key, value)

@@ -317,7 +317,7 @@ export default function HomePage() {
                 </p>
                 <p className="mt-3 text-sm">
                   <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-brand hover:underline">
-                    Buka lokasi di Google Maps &nearr;
+                    Buka lokasi di Google Maps ↗
                   </a>
                 </p>
               </div>

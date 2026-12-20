@@ -185,6 +185,31 @@ Semoga ikhtiar anak-anak selama satu semester ini berbuah hasil terbaik, dan men
 )
 ON CONFLICT DO NOTHING;
 
+INSERT INTO public.berita (tanggal, judul, kategori, isi, gambar_url, status)
+VALUES (
+  DATE $$2026-12-18$$,
+  $$Inna Lillahi wa Inna Ilaihi Raji'un — KH. Chofi Berpulang ke Rahmatullah$$,
+  $$Berita$$,
+  $$إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ
+
+Keluarga besar SMP PGRI AS SARQOWI berduka cita yang sedalam-dalamnya atas wafatnya guru dan pengasuh kami, KH. Chofi. Beliau telah berpulang ke rahmatullah, meninggalkan duka yang mendalam bagi para santri, alumni, wali santri, dan masyarakat Dusun Sonokembang serta Desa Sepanjang, Gondanglegi.
+
+Jenazah beliau diantar ke peristirahatan terakhir diiringi ratusan pelayat — para santri, alumni, tokoh masyarakat, dan warga sekitar — yang berjalan bersama mengusung jenazah dengan penuh khidmat. Kehadiran begitu banyak pelayat menjadi saksi betapa besar cinta dan penghormatan masyarakat kepada beliau semasa hidupnya.
+
+KH. Chofi lahir di Malang pada 1 Maret 1957. Beliau menempuh pendidikan di Pondok Pesantren Raudlatul Ulum I Ganjaran pada 1971–1989, kemudian meraih gelar sarjana Tarbiyah dari Universitas Sunan Giri pada 1986. Pada 4 Januari 2002, beliau mendirikan Pondok Pesantren Sirojul Ulum As-Sarqowi di atas tanah wakaf di Dusun Sonokembang, dan mengasuhnya dengan penuh keteladanan hingga akhir hayat beliau. Di bawah asuhan beliau, pesantren ini tumbuh dan menaungi Madrasah Diniyah, SMP PGRI As Sarqowi, Madrasah Aliyah, serta TPQ Raudlatul Ulum, di bawah Yayasan Darul Ilmi Sonokembang.
+
+Selain mengasuh pesantren, beliau juga aktif membina masyarakat, di antaranya melalui Ranting NU Sepanjang dan Karang Taruna, serta mendampingi pemberdayaan para petani di sekitar pesantren. Kesederhanaan, keikhlasan, dan keteladanan beliau akan selalu menjadi bekal dan cahaya bagi kami yang ditinggalkan.
+
+اَللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ، وَاخْتِمْ لَهُ بِحُسْنِ الْخَاتِمَةِ
+
+Kami memohon keikhlasan Bapak/Ibu serta seluruh sahabat untuk mendoakan beliau: semoga Allah SWT mengampuni segala dosa dan khilaf beliau, menerima seluruh amal ibadahnya, melapangkan kuburnya, dan menempatkannya di tempat terbaik di sisi-Nya. Kepada keluarga yang ditinggalkan, semoga Allah SWT menganugerahkan kesabaran, ketabahan, dan keikhlasan. Aamiin ya Rabbal 'alamin.
+
+Selamat jalan, Kiai. Ilmu dan keteladanan Panjenengan akan terus hidup dalam langkah para santri.$$,
+  $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/berita-duka-kh-chofi.jpg$$,
+  $$Publish$$
+)
+ON CONFLICT DO NOTHING;
+
 
 -- --------------------------------------------------------------------------
 -- 3. GURU — 13 guru, urutan sesuai Sheet Guru_Staf (1–13).

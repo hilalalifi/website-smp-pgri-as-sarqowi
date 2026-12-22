@@ -253,27 +253,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ======================= CTA PPDB ======================= */}
-        <section className="bg-brand text-white">
-          <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 py-14 sm:py-16 lg:flex-row lg:items-center">
-            <div>
-              <h2 className="text-2xl font-extrabold leading-snug sm:text-3xl">
-                Siap Bergabung dengan SMP PGRI AS SARQOWI?
-              </h2>
-              <p className="mt-2 max-w-2xl text-red-100">
-                Pendaftaran peserta didik baru dibuka secara daring. Isi formulir online — tanpa
-                perlu datang ke sekolah untuk tahap awal.
-              </p>
-            </div>
-            <button
-              onClick={() => setPpdbOpen(true)}
-              className="shrink-0 rounded-full bg-gold px-7 py-3.5 font-bold text-white shadow-lg transition hover:bg-amber-500"
-            >
-              Daftar PPDB Online
-            </button>
-          </div>
-        </section>
-
         {/* ======================= KONTAK ======================= */}
         <section id="kontak" className="bg-white">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20">

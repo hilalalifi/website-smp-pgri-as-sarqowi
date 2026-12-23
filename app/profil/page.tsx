@@ -63,19 +63,19 @@ export default function ProfilPage() {
           {activeTab === 'sambutan' && (
             <>
               <h2 className="text-2xl font-extrabold text-navy">Sambutan Kepala Sekolah</h2>
-              <div className="mt-5 grid gap-8 lg:grid-cols-3">
-                <div>
+              <div className="mt-5 grid gap-8 lg:grid-cols-[280px_minmax(0,620px)] lg:justify-center">
+                <div className="flex flex-col">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={fotoKepsek}
                     alt={`Kepala Sekolah SMP PGRI AS SARQOWI, ${SITE.kepalaSekolah}`}
-                    className="aspect-[4/5] w-full rounded-3xl object-cover object-top shadow-xl"
+                    className="aspect-[4/5] w-full rounded-3xl object-cover object-top shadow-xl lg:aspect-auto lg:min-h-0 lg:flex-1"
                     loading="lazy"
                   />
                   <p className="mt-4 font-bold text-navy">{SITE.kepalaSekolah}</p>
                   <p className="text-sm text-slate-600">Kepala Sekolah SMP PGRI AS SARQOWI</p>
                 </div>
-                <p className="whitespace-pre-line leading-relaxed text-slate-700 lg:col-span-2">
+                <p className="whitespace-pre-line leading-relaxed text-slate-700">
                   {sambutan}
                 </p>
               </div>

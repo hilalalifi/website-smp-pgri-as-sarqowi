@@ -69,7 +69,7 @@ export default function ProfilPage() {
                   <img
                     src={fotoKepsek}
                     alt={`Kepala Sekolah SMP PGRI AS SARQOWI, ${SITE.kepalaSekolah}`}
-                    className="aspect-[4/5] w-full rounded-3xl object-cover object-top shadow-xl lg:aspect-auto lg:min-h-0 lg:flex-1"
+                    className="aspect-[4/5] w-full rounded-3xl border-2 border-gold object-cover object-top shadow-[14px_18px_36px_rgba(0,0,0,0.45)] lg:aspect-auto lg:min-h-0 lg:flex-1"
                     loading="lazy"
                   />
                   <p className="mt-4 font-bold text-navy">{SITE.kepalaSekolah}</p>

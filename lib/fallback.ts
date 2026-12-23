@@ -50,7 +50,8 @@ Indikator:
 – Meningkatnya literasi digital dan literasi keilmuan Islam pada peserta didik secara seimbang dan bertanggung jawab.`,
   Sambutan: `Assalamu’alaikum warahmatullahi wabarakatuh. Selamat datang di rumah kedua bagi putra-putri kita, SMP PGRI As Sarqowi. Setiap orang tua tentu mendambakan anak yang tidak hanya cerdas secara akademik, tetapi juga memiliki akhlak mulia dan fondasi agama yang kuat. Berdiri sejak tahun 2014 di Desa Sepanjang, Kecamatan Gondanglegi, SMP PGRI As Sarqowi hadir menjawab harapan tersebut dengan memadukan kurikulum pendidikan nasional dan nilai-nilai kepesantrenan yang terintegrasi langsung bersama Pondok Pesantren Sirojul Ulum As-Sarqowi. Dengan suasana belajar yang hangat dan kekeluargaan, setiap anak kami bimbing secara personal agar potensi serta karakternya tumbuh utuh. Mari bersinergi bersama kami — pintu sekolah dan pesantren kami selalu terbuka bagi Bapak/Ibu yang ingin menitipkan masa depan putra-putrinya di tempat yang aman, nyaman, dan penuh keberkahan. Wassalamu’alaikum warahmatullahi wabarakatuh. — Jainul Arifin, S.Pd., Kepala SMP PGRI As Sarqowi`,
   Sejarah: `Berdiri sejak tahun 2014 di Desa Sepanjang, Kecamatan Gondanglegi, SMP PGRI As Sarqowi memadukan kurikulum pendidikan nasional dan nilai-nilai kepesantrenan yang terintegrasi langsung bersama Pondok Pesantren Sirojul Ulum As-Sarqowi. Sekolah mulai beroperasi pada 2 September 2014 berdasarkan SK Operasional 420/062/421101/2014, sebagai sekolah swasta di bawah naungan Kementerian Pendidikan Dasar dan Menengah.`,
-  'Foto Kepsek': '/images/kepsek.jpg',
+  'Foto Kepsek':
+    'https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/kepsek-baru.jpg',
   'Hero Banner': '/images/hero.jpg',
   Logo: '/images/logo.png',
   'Jam Layanan': 'Senin–Jumat 07.00–15.00, Sabtu 08.00–12.00',

@@ -82,7 +82,7 @@ VALUES ($$Sejarah$$, $$Berdiri sejak tahun 2014 di Desa Sepanjang, Kecamatan Gon
 ON CONFLICT (key) DO NOTHING;
 
 INSERT INTO public.profil (key, value)
-VALUES ($$Foto Kepsek$$, $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/kepsek.jpg$$)
+VALUES ($$Foto Kepsek$$, $$https://prbnetgagviszdxqxlcw.supabase.co/storage/v1/object/public/smp-assets/kepsek-baru.jpg$$)
 ON CONFLICT (key) DO NOTHING;
 
 INSERT INTO public.profil (key, value)

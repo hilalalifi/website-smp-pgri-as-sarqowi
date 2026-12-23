@@ -21,6 +21,15 @@ export default function HomePage() {
   const [beritaAktif, setBeritaAktif] = useState<Berita | null>(null);
   const [lightbox, setLightbox] = useState<Galeri | null>(null);
   const [toast, setToast] = useState('');
+  const [beritaSlide, setBeritaSlide] = useState(0);
+  const [galeriSlide, setGaleriSlide] = useState(0);
+
+  const onGeser = (setter: (n: number) => void) => (e: React.UIEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    const kartu = el.firstElementChild as HTMLElement | null;
+    if (!kartu) return;
+    setter(Math.round(el.scrollLeft / (kartu.offsetWidth + 16)));
+  };
 
   // Muat data dari Supabase (bila terkonfigurasi), menimpa data fallback —
   // pola yang sama dengan loadData() di situs Apps Script v8.
@@ -163,34 +172,99 @@ export default function HomePage() {
                 </p>
               </div>
             ) : (
-              <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {berita.map((b) => (
-                  <article key={b.id} className="fade-in flex flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white shadow">
-                    {b.gambar_url ? (
+              <>
+                {/* Ponsel: kartu geser, gambar di atas */}
+                <div className="md:hidden">
+                  <div
+                    onScroll={onGeser(setBeritaSlide)}
+                    className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  >
+                    {berita.map((b) => (
+                      <article key={b.id} className="fade-in flex w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white shadow">
+                        {b.gambar_url ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={b.gambar_url} alt="" className="aspect-video w-full object-cover" loading="lazy" />
+                        ) : (
+                          <div className="flex aspect-video w-full items-center justify-center bg-brand/10 text-4xl text-brand" aria-hidden="true">&#128196;</div>
+                        )}
+                        <div className="flex flex-1 flex-col p-5">
+                          <div className="flex items-center gap-2 text-xs">
+                            <span className="rounded-full bg-brand/10 px-2.5 py-1 font-bold text-brand">{b.kategori || 'Pengumuman'}</span>
+                            <span className="text-slate-500">{formatTanggal(b.tanggal)}</span>
+                          </div>
+                          <h3 className="mt-3 line-clamp-2 font-bold leading-snug text-navy">{b.judul}</h3>
+                          <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">
+                            {(b.isi || '').replace(/\s+/g, ' ').trim()}
+                          </p>
+                          <button
+                            onClick={() => setBeritaAktif(b)}
+                            className="mt-4 self-start text-sm font-bold text-brand hover:underline"
+                          >
+                            Baca Selengkapnya &rarr;
+                          </button>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                  <div className="mt-3 flex justify-center gap-1.5" aria-hidden="true">
+                    {berita.map((b, i) => (
+                      <span key={b.id} className={`h-2 rounded-full transition-all ${i === beritaSlide ? 'w-5 bg-brand' : 'w-2 bg-slate-300'}`} />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Desktop: berita terbaru besar di kiri, berita sebelumnya di kanan */}
+                <div className="mt-8 hidden gap-6 md:grid md:grid-cols-2 lg:gap-8">
+                  <article className="fade-in flex flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white shadow">
+                    {berita[0].gambar_url ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={b.gambar_url} alt="" className="h-48 w-full object-cover" loading="lazy" />
+                      <img src={berita[0].gambar_url} alt="" className="aspect-video w-full object-cover" loading="lazy" />
                     ) : (
-                      <div className="flex h-48 w-full items-center justify-center bg-brand/10 text-4xl text-brand" aria-hidden="true">&#128196;</div>
+                      <div className="flex aspect-video w-full items-center justify-center bg-brand/10 text-5xl text-brand" aria-hidden="true">&#128196;</div>
                     )}
-                    <div className="flex flex-1 flex-col p-5">
+                    <div className="flex flex-1 flex-col p-6">
                       <div className="flex items-center gap-2 text-xs">
-                        <span className="rounded-full bg-brand/10 px-2.5 py-1 font-bold text-brand">{b.kategori || 'Pengumuman'}</span>
-                        <span className="text-slate-500">{formatTanggal(b.tanggal)}</span>
+                        <span className="rounded-full bg-brand/10 px-2.5 py-1 font-bold text-brand">{berita[0].kategori || 'Pengumuman'}</span>
+                        <span className="text-slate-500">{formatTanggal(berita[0].tanggal)}</span>
                       </div>
-                      <h3 className="mt-3 line-clamp-2 font-bold leading-snug text-navy">{b.judul}</h3>
+                      <h3 className="mt-3 text-xl font-extrabold leading-snug text-navy lg:text-2xl">{berita[0].judul}</h3>
                       <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">
-                        {(b.isi || '').replace(/\s+/g, ' ').trim()}
+                        {(berita[0].isi || '').replace(/\s+/g, ' ').trim()}
                       </p>
                       <button
-                        onClick={() => setBeritaAktif(b)}
+                        onClick={() => setBeritaAktif(berita[0])}
                         className="mt-4 self-start text-sm font-bold text-brand hover:underline"
                       >
                         Baca Selengkapnya &rarr;
                       </button>
                     </div>
                   </article>
-                ))}
-              </div>
+                  <div className="flex flex-col gap-4">
+                    {berita.slice(1).map((b) => (
+                      <button
+                        key={b.id}
+                        onClick={() => setBeritaAktif(b)}
+                        className="fade-in flex gap-4 rounded-2xl border border-slate-100 bg-white p-3 text-left shadow transition hover:shadow-md"
+                      >
+                        {b.gambar_url ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={b.gambar_url} alt="" className="h-24 w-32 shrink-0 rounded-xl object-cover" loading="lazy" />
+                        ) : (
+                          <div className="flex h-24 w-32 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-3xl text-brand" aria-hidden="true">&#128196;</div>
+                        )}
+                        <span className="flex min-w-0 flex-col">
+                          <span className="flex flex-wrap items-center gap-2 text-xs">
+                            <span className="rounded-full bg-brand/10 px-2.5 py-1 font-bold text-brand">{b.kategori || 'Pengumuman'}</span>
+                            <span className="text-slate-500">{formatTanggal(b.tanggal)}</span>
+                          </span>
+                          <span className="mt-2 line-clamp-2 font-bold leading-snug text-navy">{b.judul}</span>
+                          <span className="mt-auto pt-2 text-sm font-bold text-brand">Selengkapnya &rarr;</span>
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </>
             )}
           </div>
         </section>
@@ -228,27 +302,63 @@ export default function HomePage() {
                 </p>
               </div>
             ) : (
-              <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-                {galeriTampil.map((g) => (
-                  <figure
-                    key={g.id}
-                    className="group fade-in relative cursor-pointer overflow-hidden rounded-2xl border border-slate-100 shadow"
-                    onClick={() => setLightbox(g)}
+              <>
+                {/* Ponsel: foto geser */}
+                <div className="md:hidden">
+                  <div
+                    onScroll={onGeser(setGaleriSlide)}
+                    className="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={g.foto_url || ''}
-                      alt={g.judul || ''}
-                      className="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                    <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/85 to-transparent p-4 pt-10 text-white">
-                      <span className="rounded-full bg-gold px-2 py-0.5 text-[11px] font-bold">{g.kategori || 'Kegiatan'}</span>
-                      <span className="mt-1.5 block text-sm font-bold leading-snug">{g.judul}</span>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
+                    {galeriTampil.map((g) => (
+                      <figure
+                        key={g.id}
+                        className="fade-in relative w-[85%] shrink-0 cursor-pointer snap-start overflow-hidden rounded-2xl border border-slate-100 shadow"
+                        onClick={() => setLightbox(g)}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={g.foto_url || ''}
+                          alt={g.judul || ''}
+                          className="aspect-[4/3] w-full object-cover"
+                          loading="lazy"
+                        />
+                        <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/85 to-transparent p-4 pt-10 text-white">
+                          <span className="rounded-full bg-gold px-2 py-0.5 text-[11px] font-bold">{g.kategori || 'Kegiatan'}</span>
+                          <span className="mt-1.5 block text-sm font-bold leading-snug">{g.judul}</span>
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                  <div className="mt-3 flex justify-center gap-1.5" aria-hidden="true">
+                    {galeriTampil.map((g, i) => (
+                      <span key={g.id} className={`h-2 rounded-full transition-all ${i === galeriSlide ? 'w-5 bg-brand' : 'w-2 bg-slate-300'}`} />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Desktop: hanya 6 gambar */}
+                <div className="mt-6 hidden gap-4 md:grid md:grid-cols-3">
+                  {galeriTampil.slice(0, 6).map((g) => (
+                    <figure
+                      key={g.id}
+                      className="group fade-in relative cursor-pointer overflow-hidden rounded-2xl border border-slate-100 shadow"
+                      onClick={() => setLightbox(g)}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={g.foto_url || ''}
+                        alt={g.judul || ''}
+                        className="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                      <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/85 to-transparent p-4 pt-10 text-white">
+                        <span className="rounded-full bg-gold px-2 py-0.5 text-[11px] font-bold">{g.kategori || 'Kegiatan'}</span>
+                        <span className="mt-1.5 block text-sm font-bold leading-snug">{g.judul}</span>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </>
             )}
           </div>
         </section>

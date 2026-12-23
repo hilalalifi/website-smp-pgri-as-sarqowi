@@ -65,13 +65,15 @@ export default function ProfilPage() {
               <h2 className="text-2xl font-extrabold text-navy">Sambutan Kepala Sekolah</h2>
               <div className="mt-5 grid gap-8 lg:grid-cols-[280px_minmax(0,620px)] lg:justify-center">
                 <div className="flex flex-col">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={fotoKepsek}
-                    alt={`Kepala Sekolah SMP PGRI AS SARQOWI, ${SITE.kepalaSekolah}`}
-                    className="aspect-[4/5] w-full rounded-3xl border-2 border-gold object-cover object-top shadow-[14px_18px_36px_rgba(0,0,0,0.45)] lg:aspect-auto lg:min-h-0 lg:flex-1"
-                    loading="lazy"
-                  />
+                  <div className="relative lg:min-h-0 lg:flex-1">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={fotoKepsek}
+                      alt={`Kepala Sekolah SMP PGRI AS SARQOWI, ${SITE.kepalaSekolah}`}
+                      className="aspect-[4/5] w-full rounded-3xl border-2 border-gold object-cover object-top shadow-[14px_18px_36px_rgba(0,0,0,0.45)] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
+                      loading="lazy"
+                    />
+                  </div>
                   <p className="mt-4 font-bold text-navy">{SITE.kepalaSekolah}</p>
                   <p className="text-sm text-slate-600">Kepala Sekolah SMP PGRI AS SARQOWI</p>
                 </div>

@@ -98,7 +98,7 @@ export function PpdbModal({ open, onClose }: { open: boolean; onClose: () => voi
           </div>
           <ModalCloseButton onClose={close} />
         </div>
-        <figure className="mt-5 overflow-hidden rounded-2xl border border-slate-100 bg-canvas">
+        <figure className="mx-auto mt-5 w-fit overflow-hidden rounded-2xl border border-slate-100">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={POSTER_PPDB_URL}

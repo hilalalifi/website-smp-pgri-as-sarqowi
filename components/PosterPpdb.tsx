@@ -43,7 +43,7 @@ export function PosterPpdbPopup({ onOpenPpdb }: { onOpenPpdb: () => void }) {
 
   return (
     <Modal open={open} onClose={close}>
-      <div className="fade-in relative my-auto w-full max-w-[min(94vw,560px)] rounded-3xl bg-white p-3 shadow-2xl sm:p-4">
+      <div className="fade-in relative my-auto w-fit max-w-[94vw] rounded-3xl bg-white p-3 shadow-2xl sm:p-4">
         <button
           onClick={close}
           className="absolute right-5 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-navy/85 text-xl font-bold text-white shadow-lg transition hover:bg-navy"

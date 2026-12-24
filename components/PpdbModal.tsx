@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react';
 import { Modal, ModalCloseButton } from './Modal';
 import { insertPpdb } from '@/lib/supabase';
 import { SITE } from '@/lib/site';
+import { POSTER_PPDB_ALT, POSTER_PPDB_URL } from './PosterPpdb';
 
 /**
  * Formulir PPDB Online — validasi sama seperti situs Apps Script v8
@@ -97,6 +98,14 @@ export function PpdbModal({ open, onClose }: { open: boolean; onClose: () => voi
           </div>
           <ModalCloseButton onClose={close} />
         </div>
+        <figure className="mt-5 overflow-hidden rounded-2xl border border-slate-100 bg-canvas">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={POSTER_PPDB_URL}
+            alt={POSTER_PPDB_ALT}
+            className="mx-auto max-h-[65dvh] w-auto max-w-full object-contain"
+          />
+        </figure>
         <form className="mt-6 space-y-4" onSubmit={onSubmit}>
           <div>
             <label htmlFor="fNama" className="block text-sm font-bold text-navy">

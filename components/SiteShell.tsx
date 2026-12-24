@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { PpdbModal } from './PpdbModal';
+import { PosterPpdbPopup } from './PosterPpdb';
 import { useSiteData } from '@/lib/useSiteData';
 
 /**
@@ -21,6 +22,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <main>{children}</main>
       <Footer onOpenPpdb={() => setPpdbOpen(true)} />
       <PpdbModal open={ppdbOpen} onClose={() => setPpdbOpen(false)} />
+      <PosterPpdbPopup onOpenPpdb={() => setPpdbOpen(true)} />
     </>
   );
 }

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { BeritaModal } from '@/components/BeritaModal';
 import { PpdbModal } from '@/components/PpdbModal';
+import { POSTER_PPDB_ALT, POSTER_PPDB_URL } from '@/components/PosterPpdb';
 import { Lightbox } from '@/components/Lightbox';
 import { fetchBerita, fetchGaleri, fetchProfil, isSupabaseConfigured } from '@/lib/supabase';
 import { FALLBACK_BERITA, FALLBACK_GALERI, FALLBACK_PROFIL } from '@/lib/fallback';
@@ -372,7 +373,8 @@ export default function HomePage() {
               Untuk pertanyaan seputar PPDB, akademik, dan layanan sekolah, silakan hubungi kami
               melalui email atau isi formulir PPDB online.
             </p>
-            <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="mt-8 grid items-start gap-6 md:grid-cols-2">
+              <div className="space-y-6">
               <div className="rounded-2xl border border-slate-100 bg-canvas p-6">
                 <h3 className="font-bold text-navy">Email Resmi</h3>
                 <a
@@ -423,6 +425,18 @@ export default function HomePage() {
                   Buka Formulir PPDB
                 </button>
               </div>
+              </div>
+              <figure className="mx-auto w-full max-w-md md:max-w-none">
+                <a href={POSTER_PPDB_URL} target="_blank" rel="noopener noreferrer" aria-label="Buka poster PPDB 2027/2028 ukuran penuh">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={POSTER_PPDB_URL}
+                    alt={POSTER_PPDB_ALT}
+                    className="w-full rounded-3xl border border-slate-100 shadow-xl"
+                    loading="lazy"
+                  />
+                </a>
+              </figure>
             </div>
           </div>
         </section>
